@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seminar Evaluation | Transgulf Readymix Concrete Co.</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF Library for Client-Side PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -97,17 +99,15 @@
 
     <!-- Brand & Seminar Hero Header Card -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-shadow-none">
-      <!-- Top Architectural Accent Strip -->
       <div class="h-2 bg-gradient-to-r from-tg-green via-[#589C37] to-tg-grey"></div>
 
       <div class="p-6 sm:p-8 lg:p-10">
         <!-- Brand Logos Row -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
-          <!-- Self-Contained Inline SVG of Transgulf Readymix Logo ("TG With full Name.jpg") -->
+          <!-- Self-Contained Inline SVG of Transgulf Readymix Logo -->
           <div class="flex items-center">
             <svg viewBox="0 0 640 195" class="w-full max-w-[360px] sm:max-w-[430px] h-auto block" role="img" aria-label="Transgulf Readymix Concrete Co. — Engineered For You">
               <defs>
-                <!-- Smooth green-to-grey gradient along the lower curve of the 'G' -->
                 <linearGradient id="tgCurveGradHero" x1="18%" y1="45%" x2="72%" y2="85%">
                   <stop offset="0%" stop-color="#588C27" />
                   <stop offset="48%" stop-color="#588C27" />
@@ -116,16 +116,11 @@
                 </linearGradient>
               </defs>
 
-              <!-- ================= TG MONOGRAM & MIXER TRUCK ================= -->
               <g transform="translate(8, 6)">
-                <!-- Outer Black Border of 'T' -->
                 <path d="M 4 4 H 112 V 32 H 72 V 146 H 44 V 32 H 4 Z"
                       fill="#FFFFFF" stroke="#000000" stroke-width="4.5" stroke-linejoin="miter" />
-                <!-- Inner Green Fill of 'T' -->
                 <path d="M 9 9 H 107 V 27 H 67 V 141 H 49 V 27 H 9 Z"
                       fill="#588C27" />
-
-                <!-- Outer Black Border of 'G' (C-Arc + Horizontal Spur) -->
                 <path d="M 116 8
                          A 72 72 0 1 0 186 78
                          H 102
@@ -134,8 +129,6 @@
                          A 44 44 0 1 1 116 34
                          Z"
                       fill="#FFFFFF" stroke="#000000" stroke-width="4.5" stroke-linejoin="miter" />
-
-                <!-- Inner Green-to-Grey Gradient Fill of 'G' -->
                 <path d="M 112 13.5
                          A 66.5 66.5 0 1 0 180 83
                          H 113
@@ -145,14 +138,10 @@
                          Z"
                       fill="url(#tgCurveGradHero)" />
 
-                <!-- Concrete Mixer Truck Perched in Upper-Right Opening of 'G' -->
                 <g transform="translate(88, 2)">
-                  <!-- Discharge Chute Extending Left -->
                   <path d="M 32 34 L 4 56 L 4 68 L 19 68 L 19 59 L 38 42 Z"
                         fill="#4B4D4F" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" />
                   <path d="M 18 45 L 25 51" stroke="#000000" stroke-width="2" />
-
-                  <!-- Mixer Drum (White body + Green rear band + Black outline) -->
                   <path d="M 32 4
                            C 44 2, 54 4, 62 9
                            L 82 22
@@ -161,27 +150,18 @@
                            L 34 32
                            Z"
                         fill="#FFFFFF" stroke="#000000" stroke-width="2.8" stroke-linejoin="round" />
-                  <!-- Green Accent Band on Mixer Drum -->
                   <path d="M 62 9 L 82 22 L 79 34 L 58 21 Z"
                         fill="#588C27" stroke="#000000" stroke-width="2" stroke-linejoin="round" />
-                  <!-- Drum Mixing Fins / Collar -->
                   <path d="M 32 4 L 36 16 L 51 15 L 48 4 Z"
                         fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
                   <circle cx="43" cy="24" r="2.2" fill="#000000" />
-
-                  <!-- Truck Cab (Right Side, Facing Right) -->
                   <path d="M 79 27 H 91 L 96 38 V 52 H 77 V 27 Z"
                         fill="#588C27" stroke="#000000" stroke-width="2.5" stroke-linejoin="round" />
-                  <!-- Cab Window -->
                   <path d="M 83 30 H 89 L 92 37 H 83 Z"
                         fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
-
-                  <!-- Truck Chassis / Frame -->
                   <rect x="27" y="48" width="69" height="8" rx="2"
                         fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
                   <rect x="43" y="42" width="12" height="6" fill="#000000" />
-
-                  <!-- Wheels (Rear Tandem + Front Steer) -->
                   <g fill="#000000">
                     <circle cx="35" cy="61" r="7.5" />
                     <circle cx="52" cy="61" r="7.5" />
@@ -197,7 +177,6 @@
                 </g>
               </g>
 
-              <!-- ================= WORDMARK: TRANSGULF READYMIX ================= -->
               <text x="214" y="74"
                     font-family="Georgia, 'Times New Roman', serif"
                     font-weight="700"
@@ -212,7 +191,6 @@
                     letter-spacing="2.4"
                     fill="#8E9092">READYMIX</text>
 
-              <!-- ================= BOTTOM PARALLEL BARS & TAGLINE ================= -->
               <rect x="10" y="168" width="292" height="4.5" fill="#588C27" />
               <rect x="10" y="176" width="292" height="4.5" fill="#8E9092" />
 
@@ -261,10 +239,7 @@
     </section>
 
     <!-- Evaluation Form -->
-    <form id="evaluation-form" action="https://formspree.io/f/xoewjvdn" method="POST" novalidate class="space-y-6 sm:space-y-8">
-      <!-- Formspree Email Subject & Honeypot Spam Protection -->
-      <input type="hidden" name="_subject" value="Transgulf Readymix Seminar Evaluation - Dec 5, 2026" />
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+    <form id="evaluation-form" novalidate class="space-y-6 sm:space-y-8">
 
       <!-- SECTION 1: Attendee Information (Optional) -->
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-shadow-none">
@@ -293,7 +268,6 @@
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-2.5">Job Title / Role <span class="text-xs font-normal text-slate-400">(Select all that apply)</span></label>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="role-options">
-              <!-- Role Checkboxes -->
               <label class="role-card flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-tg-green/60 hover:bg-tg-light/40 cursor-pointer transition select-none">
                 <input type="checkbox" name="Job_Title_Role" value="Project Manager" class="w-4 h-4 rounded text-tg-green focus:ring-tg-green accent-[#438525]" />
                 <span class="text-sm font-medium text-slate-700">Project Manager</span>
@@ -526,6 +500,16 @@
         </div>
       </section>
 
+      <!-- Submission Instruction Note Banner -->
+      <div class="rounded-2xl bg-tg-light/70 border border-tg-border px-5 py-4 flex items-center gap-3.5 text-slate-800 no-print">
+        <svg class="w-5 h-5 text-tg-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-sm font-medium text-slate-800">
+          Note: kindly download the pdf and send the Email to <span class="font-mono font-bold text-tg-dark">bishry.sdm@tgrmccksa.com</span>
+        </p>
+      </div>
+
       <!-- Validation Banner (Hidden by default) -->
       <div id="validation-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 flex items-start gap-3 text-amber-900 no-print">
         <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -533,28 +517,8 @@
         </svg>
         <div class="text-sm">
           <p class="font-bold">Some rating items are still unanswered</p>
-          <p id="validation-msg" class="text-amber-800 mt-0.5">Please complete the highlighted ratings above or submit anyway if you prefer.</p>
+          <p id="validation-msg" class="text-amber-800 mt-0.5">Please complete the highlighted ratings above or click "Generate PDF" again to proceed as-is.</p>
         </div>
-      </div>
-
-      <!-- Formspree Submission Error Banner (Hidden by default) -->
-      <div id="submission-error-banner" class="hidden rounded-2xl bg-red-50 border border-red-300 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-red-900 no-print">
-        <div class="flex items-start gap-3">
-          <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <div class="text-sm">
-            <p class="font-bold">Unable to send evaluation email</p>
-            <p id="submission-error-msg" class="text-red-800 mt-0.5">A network or server error occurred while sending your response. All your answers have been preserved.</p>
-          </div>
-        </div>
-        <button type="button" id="retry-submit-btn"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shrink-0 shadow-xs transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          Retry Submission
-        </button>
       </div>
 
       <!-- Form Action Bar -->
@@ -568,15 +532,11 @@
         </button>
 
         <button type="submit" id="submit-btn"
-          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-tg-green hover:bg-tg-dark disabled:opacity-75 disabled:cursor-not-allowed text-white text-sm sm:text-base font-bold shadow-md shadow-tg-green/20 transition transform active:scale-[0.99]">
-          <span id="submit-btn-text">Submit Evaluation</span>
-          <svg id="submit-btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-tg-green hover:bg-tg-dark text-white text-sm sm:text-base font-bold shadow-md shadow-tg-green/20 transition transform active:scale-[0.99]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <svg id="submit-btn-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
+          <span id="submit-btn-text">Generate PDF</span>
         </button>
       </div>
     </form>
@@ -588,7 +548,7 @@
     </footer>
   </main>
 
-  <!-- Clear Confirmation Toast / Modal (No window.confirm used) -->
+  <!-- Clear Confirmation Modal -->
   <div id="clear-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center gap-3">
@@ -609,7 +569,7 @@
     </div>
   </div>
 
-  <!-- Submission Summary Modal / View -->
+  <!-- Submission Summary View -->
   <div id="summary-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16">
     <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden print-shadow-none">
       <div class="h-2.5 bg-gradient-to-r from-tg-green via-[#589C37] to-tg-grey"></div>
@@ -686,11 +646,11 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
-            <span>EVALUATION EMAILED &amp; RECORDED</span>
+            <span>PDF GENERATED</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Thank You for Your Feedback!</h2>
-          <p class="text-sm text-slate-600 max-w-xl">
-            Your evaluation for <span class="font-semibold text-slate-800">Mastering Job-Site Concrete Practices</span> (December 5, 2026) has been <span class="font-semibold text-tg-dark">emailed via Formspree</span> to the organizers and compiled below for your records.
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Evaluation PDF Ready</h2>
+          <p class="text-sm text-slate-600 max-w-xl leading-relaxed">
+            kindly download the pdf and send the Email to <span class="font-mono font-semibold text-tg-dark">bishry.sdm@tgrmccksa.com</span> (<span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200 font-semibold text-slate-800">Transgulf_Seminar_Evaluation_Dec5_2026.pdf</span>).
           </p>
         </div>
 
@@ -714,32 +674,22 @@
           Edit Responses
         </button>
 
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="download-txt-btn"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-tg-green text-tg-green bg-white hover:bg-tg-light font-semibold text-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download Summary (.txt)
-          </button>
-
-          <button type="button" onclick="window.print()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tg-green hover:bg-tg-dark text-white font-semibold text-sm shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            Print / Save PDF
-          </button>
-        </div>
+        <button type="button" id="download-pdf-btn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tg-green hover:bg-tg-dark text-white font-semibold text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download PDF
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    // Formspree Endpoint Configuration
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xoewjvdn';
+    const RECIPIENT_EMAIL = 'bishry.sdm@tgrmccksa.com';
+    const PDF_FILENAME = 'Transgulf_Seminar_Evaluation_Dec5_2026.pdf';
 
-    // Configuration Data for all Likert & Module Rating Sections (Human-readable 'id' values used as Formspree 'name' attributes)
+    // Configuration Data
     const SECTION_2_ITEMS = [
       { id: 'Sec2_Overall_Satisfaction', label: 'Overall satisfaction with the seminar' },
       { id: 'Sec2_Topic_Relevance_to_Work', label: 'Relevance of topics to your daily site / QC work' },
@@ -783,7 +733,7 @@
       { value: 'Very Useful', label: 'Very Useful' },
     ];
 
-    // Render 1-5 Scale Rows (Responsive Card on Mobile, Aligned Grid on Desktop)
+    // Render 1-5 Scale Rows
     function renderLikertSection(containerId, items) {
       const container = document.getElementById(containerId);
       container.innerHTML = items.map((item) => {
@@ -847,7 +797,6 @@
     renderLikertSection('section-4-items', SECTION_4_ITEMS);
     renderLikertSection('section-5-items', SECTION_5_ITEMS);
 
-    // All trackable single-choice rating questions (5 + 6 + 3 + 3 + 1 recommend = 18 items)
     const TRACKED_RADIO_NAMES = [
       ...SECTION_2_ITEMS.map(i => i.id),
       ...SECTION_3_ITEMS.map(i => i.id),
@@ -861,7 +810,6 @@
     const progressText = document.getElementById('progress-text');
     const progressCount = document.getElementById('progress-count');
 
-    // Sync "Other" text inputs with their respective checkboxes automatically
     const roleOtherCheck = document.getElementById('roleOtherCheck');
     const roleOtherText = document.getElementById('roleOtherText');
     roleOtherText.addEventListener('input', () => {
@@ -874,7 +822,6 @@
       topicOtherCheck.checked = topicOtherText.value.trim().length > 0;
     });
 
-    // Style Q4 Recommend Cards when checked
     function updateRecommendStyles() {
       document.querySelectorAll('.recommend-card').forEach(card => {
         const input = card.querySelector('input[type="radio"]');
@@ -886,7 +833,6 @@
       });
     }
 
-    // Update Completion Progress Bar
     function updateProgress() {
       let answered = 0;
       TRACKED_RADIO_NAMES.forEach((name) => {
@@ -928,7 +874,6 @@
       form.reset();
       document.querySelectorAll('[data-question-row]').forEach(r => r.classList.remove('bg-amber-50/70'));
       document.getElementById('validation-banner').classList.add('hidden');
-      document.getElementById('submission-error-banner').classList.add('hidden');
       allowPartialSubmit = false;
       updateProgress();
       clearModal.classList.add('hidden');
@@ -936,150 +881,13 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Helper to get radio value
     function getRadioValue(name) {
       const el = form.querySelector(`input[name="${name}"]:checked`);
       return el ? el.value : null;
     }
 
-    // Toggle Submit Button Loading State
-    function setSubmittingState(isSubmitting) {
-      const submitBtn = document.getElementById('submit-btn');
-      const submitText = document.getElementById('submit-btn-text');
-      const submitIcon = document.getElementById('submit-btn-icon');
-      const submitSpinner = document.getElementById('submit-btn-spinner');
-
-      submitBtn.disabled = isSubmitting;
-      if (isSubmitting) {
-        submitText.textContent = 'Sending Evaluation...';
-        submitIcon.classList.add('hidden');
-        submitSpinner.classList.remove('hidden');
-      } else {
-        submitText.textContent = 'Submit Evaluation';
-        submitIcon.classList.remove('hidden');
-        submitSpinner.classList.add('hidden');
-      }
-    }
-
-    // Build FormData with clean aggregated values for Formspree email
-    function buildFormspreePayload() {
-      const formData = new FormData(form);
-
-      // Consolidate multi-checkbox roles into a clean readable string for Formspree email
-      const selectedRoles = Array.from(form.querySelectorAll('input[name="Job_Title_Role"]:checked')).map(cb => {
-        if (cb.value === 'Other') {
-          const custom = roleOtherText.value.trim();
-          return custom ? `Other (${custom})` : 'Other';
-        }
-        return cb.value;
-      });
-      formData.delete('Job_Title_Role');
-      formData.delete('Job_Title_Role_Other_Specify');
-      if (selectedRoles.length > 0) {
-        formData.set('Job_Title_Role', selectedRoles.join(', '));
-      }
-
-      // Consolidate multi-checkbox future topics into a clean readable string
-      const selectedTopics = Array.from(form.querySelectorAll('input[name="Q3_Future_Topics_Requested"]:checked')).map(cb => {
-        if (cb.value === 'Other') {
-          const custom = topicOtherText.value.trim();
-          return custom ? `Other (${custom})` : 'Other';
-        }
-        return cb.value;
-      });
-      formData.delete('Q3_Future_Topics_Requested');
-      formData.delete('Q3_Future_Topics_Other_Specify');
-      if (selectedTopics.length > 0) {
-        formData.set('Q3_Future_Topics_Requested', selectedTopics.join('; '));
-      }
-
-      // Include computed overall average score in the emailed payload
-      const numericIds = [...SECTION_2_ITEMS, ...SECTION_4_ITEMS, ...SECTION_5_ITEMS].map(i => i.id);
-      const scores = numericIds
-        .map(id => parseInt(getRadioValue(id), 10))
-        .filter(n => !isNaN(n) && n > 0);
-      if (scores.length > 0) {
-        const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
-        formData.set('Computed_Overall_Average_Score', `${avg} / 5.0`);
-      }
-
-      return formData;
-    }
-
-    // Build Summary & Handle Asynchronous Formspree Submission
-    let allowPartialSubmit = false;
-    let latestPlainTextSummary = '';
-
-    async function handleEvaluationSubmit(e) {
-      if (e) e.preventDefault();
-
-      // Check unanswered rating items
-      const unanswered = TRACKED_RADIO_NAMES.filter(name => !getRadioValue(name));
-      const banner = document.getElementById('validation-banner');
-      const errorBanner = document.getElementById('submission-error-banner');
-
-      if (unanswered.length > 0 && !allowPartialSubmit) {
-        unanswered.forEach(name => {
-          const row = document.querySelector(`[data-question-row="${name}"]`);
-          if (row) row.classList.add('bg-amber-50/70');
-        });
-        document.getElementById('validation-msg').textContent =
-          `You have ${unanswered.length} unanswered rating item${unanswered.length > 1 ? 's' : ''} highlighted above. Complete them or click "Submit Evaluation" again to submit as-is.`;
-        banner.classList.remove('hidden');
-        allowPartialSubmit = true;
-
-        const firstMissing = document.querySelector(`[data-question-row="${unanswered[0]}"]`) || document.getElementById('recommend-wrapper');
-        if (firstMissing) {
-          firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        return;
-      }
-
-      allowPartialSubmit = false;
-      banner.classList.add('hidden');
-      errorBanner.classList.add('hidden');
-      setSubmittingState(true);
-
-      try {
-        const payload = buildFormspreePayload();
-        const response = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: payload,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-
-        if (response.ok) {
-          renderSummary();
-        } else {
-          let errMsg = 'Formspree could not process the submission. Please check your connection and try again.';
-          try {
-            const errData = await response.json();
-            if (errData && Array.isArray(errData.errors) && errData.errors.length > 0) {
-              errMsg = errData.errors.map(err => err.message).join(', ');
-            }
-          } catch (_) {
-            // Keep default fallback error message
-          }
-          document.getElementById('submission-error-msg').textContent = errMsg;
-          errorBanner.classList.remove('hidden');
-          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      } catch (networkErr) {
-        document.getElementById('submission-error-msg').textContent =
-          'Network error while connecting to Formspree. Please check your internet connection and click "Retry Submission". All your responses are safe.';
-        errorBanner.classList.remove('hidden');
-        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } finally {
-        setSubmittingState(false);
-      }
-    }
-
-    form.addEventListener('submit', handleEvaluationSubmit);
-    document.getElementById('retry-submit-btn').addEventListener('click', () => handleEvaluationSubmit(null));
-
-    function renderSummary() {
+    // Collect Structured Evaluation Data
+    function collectEvaluationData() {
       const fullName = document.getElementById('fullName').value.trim() || 'Anonymous Attendee';
       const company = document.getElementById('company').value.trim() || 'Not specified';
 
@@ -1103,16 +911,248 @@
       const improvements = document.getElementById('improvements').value.trim() || 'No comment provided.';
       const recommend = getRadioValue('Q4_Recommend_To_Colleagues') || 'Not answered';
 
-      // Compute average numeric score across Sections 2, 4, 5
       const numericIds = [...SECTION_2_ITEMS, ...SECTION_4_ITEMS, ...SECTION_5_ITEMS].map(i => i.id);
       const scores = numericIds
         .map(id => parseInt(getRadioValue(id), 10))
         .filter(n => !isNaN(n) && n > 0);
       const avgScore = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : 'N/A';
-
-      document.getElementById('summary-avg-score').textContent = avgScore !== 'N/A' ? `${avgScore} / 5.0` : 'N/A';
       const nowStr = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
-      document.getElementById('summary-timestamp').textContent = nowStr;
+
+      return {
+        recipientEmail: RECIPIENT_EMAIL,
+        fullName,
+        company,
+        selectedRoles,
+        selectedTopics,
+        valuableTopic,
+        improvements,
+        recommend,
+        avgScore,
+        nowStr
+      };
+    }
+
+    // Generate Clean Formatted PDF Document using jsPDF
+    function generateEvaluationPdfBlob(data) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const maxLineWidth = pageWidth - margin * 2;
+      let y = 16;
+
+      const checkPageBreak = (neededHeight = 10) => {
+        if (y + neededHeight > pageHeight - 16) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      // Top Brand Header Bar
+      doc.setFillColor(67, 133, 37);
+      doc.rect(0, 0, pageWidth, 6, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(67, 133, 37);
+      doc.text('TRANSGULF READYMIX CONCRETE CO.', margin, y);
+
+      doc.setFontSize(9);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Training Partner: GREY MATTERS  |  Saturday, December 5, 2026', margin, y + 5.5);
+
+      y += 12;
+      doc.setDrawColor(203, 213, 225);
+      doc.line(margin, y, pageWidth - margin, y);
+      y += 7;
+
+      // Seminar Title
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(15, 23, 42);
+      const titleLines = doc.splitTextToSize('Technical Seminar Evaluation: Mastering Job-Site Concrete Practices', maxLineWidth);
+      doc.text(titleLines, margin, y);
+      y += titleLines.length * 5.5 + 2;
+
+      // Metadata Box
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(margin, y, maxLineWidth, 24, 2, 2, 'FD');
+
+      doc.setFontSize(9.5);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(51, 65, 85);
+      doc.text(`Attendee: `, margin + 4, y + 6.5);
+      doc.setFont('helvetica', 'normal');
+      doc.text(data.fullName, margin + 23, y + 6.5);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text(`Overall Avg Score: `, pageWidth - margin - 52, y + 6.5);
+      doc.setTextColor(67, 133, 37);
+      doc.text(data.avgScore !== 'N/A' ? `${data.avgScore} / 5.0` : 'N/A', pageWidth - margin - 18, y + 6.5);
+
+      doc.setTextColor(51, 65, 85);
+      doc.setFont('helvetica', 'bold');
+      doc.text(`Company: `, margin + 4, y + 13);
+      doc.setFont('helvetica', 'normal');
+      doc.text(data.company, margin + 23, y + 13);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text(`Role(s): `, margin + 4, y + 19.5);
+      doc.setFont('helvetica', 'normal');
+      const roleStr = data.selectedRoles.length ? data.selectedRoles.join(', ') : 'Not specified';
+      doc.text(doc.splitTextToSize(roleStr, maxLineWidth - 25)[0], margin + 20, y + 19.5);
+
+      y += 31;
+
+      const addSectionHeader = (title) => {
+        checkPageBreak(14);
+        doc.setFillColor(238, 246, 234);
+        doc.rect(margin, y, maxLineWidth, 7, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(53, 107, 28);
+        doc.text(title, margin + 3, y + 4.8);
+        y += 10.5;
+      };
+
+      const addKeyValueRow = (label, value) => {
+        const labelLines = doc.splitTextToSize(label, maxLineWidth - 45);
+        const rowHeight = Math.max(labelLines.length * 4.5, 5.5) + 2;
+        checkPageBreak(rowHeight);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(30, 41, 59);
+        doc.text(labelLines, margin + 2, y);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(67, 133, 37);
+        doc.text(value || 'Not rated', pageWidth - margin - 2, y, { align: 'right' });
+
+        y += rowHeight;
+        doc.setDrawColor(241, 245, 249);
+        doc.line(margin, y - 1.5, pageWidth - margin, y - 1.5);
+      };
+
+      // Section 2
+      addSectionHeader('SECTION 02 · OVERALL SEMINAR & CONTENT EVALUATION');
+      SECTION_2_ITEMS.forEach(item => addKeyValueRow(item.label, getRadioValue(item.id)));
+      y += 3;
+
+      // Section 3
+      addSectionHeader('SECTION 03 · MODULE-BY-MODULE RELEVANCE');
+      SECTION_3_ITEMS.forEach(mod => addKeyValueRow(mod.title, getRadioValue(mod.id)));
+      y += 3;
+
+      // Section 4
+      addSectionHeader('SECTION 04 · INSTRUCTOR & DELIVERY ASSESSMENT');
+      SECTION_4_ITEMS.forEach(item => addKeyValueRow(item.label, getRadioValue(item.id)));
+      y += 3;
+
+      // Section 5
+      addSectionHeader('SECTION 05 · ORGANIZATION, VENUE & LOGISTICS');
+      SECTION_5_ITEMS.forEach(item => addKeyValueRow(item.label, getRadioValue(item.id)));
+      y += 3;
+
+      // Section 6
+      addSectionHeader('SECTION 06 · OPEN FEEDBACK & FUTURE SEMINARS');
+      const openBlocks = [
+        { q: '1. Most valuable topic or case study:', a: data.valuableTopic },
+        { q: '2. Suggested improvements for future workshops:', a: data.improvements },
+        { q: '3. Requested future session topics:', a: data.selectedTopics.length ? data.selectedTopics.join(', ') : 'None selected' },
+        { q: '4. Would you recommend Transgulf Readymix seminars to colleagues?', a: data.recommend },
+      ];
+
+      openBlocks.forEach(block => {
+        const ansLines = doc.splitTextToSize(block.a, maxLineWidth - 4);
+        const blockHeight = 5 + ansLines.length * 4.5 + 3;
+        checkPageBreak(blockHeight);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        doc.text(block.q, margin + 2, y);
+        y += 4.8;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(15, 23, 42);
+        doc.text(ansLines, margin + 2, y);
+        y += ansLines.length * 4.5 + 3;
+      });
+
+      // Footer on all pages
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(8);
+        doc.setTextColor(148, 163, 184);
+        doc.text(
+          `Transgulf Readymix Concrete Co. — Submitted ${data.nowStr}  |  Page ${i} of ${pageCount}`,
+          margin,
+          pageHeight - 8
+        );
+      }
+
+      return doc.output('blob');
+    }
+
+    // Download the generated PDF file
+    function triggerPdfDownload(pdfBlob) {
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = PDF_FILENAME;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    let allowPartialSubmit = false;
+    let latestData = null;
+    let latestPdfBlob = null;
+
+    function handleEvaluationSubmit(e) {
+      if (e) e.preventDefault();
+
+      const unanswered = TRACKED_RADIO_NAMES.filter(name => !getRadioValue(name));
+      const banner = document.getElementById('validation-banner');
+
+      if (unanswered.length > 0 && !allowPartialSubmit) {
+        unanswered.forEach(name => {
+          const row = document.querySelector(`[data-question-row="${name}"]`);
+          if (row) row.classList.add('bg-amber-50/70');
+        });
+        document.getElementById('validation-msg').textContent =
+          `You have ${unanswered.length} unanswered rating item${unanswered.length > 1 ? 's' : ''} highlighted above. Complete them or click "Generate PDF" again to proceed as-is.`;
+        banner.classList.remove('hidden');
+        allowPartialSubmit = true;
+
+        const firstMissing = document.querySelector(`[data-question-row="${unanswered[0]}"]`) || document.getElementById('recommend-wrapper');
+        if (firstMissing) {
+          firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      allowPartialSubmit = false;
+      banner.classList.add('hidden');
+
+      latestData = collectEvaluationData();
+      latestPdfBlob = generateEvaluationPdfBlob(latestData);
+
+      triggerPdfDownload(latestPdfBlob);
+      renderSummary(latestData);
+    }
+
+    form.addEventListener('submit', handleEvaluationSubmit);
+
+    function renderSummary(data) {
+      document.getElementById('summary-avg-score').textContent = data.avgScore !== 'N/A' ? `${data.avgScore} / 5.0` : 'N/A';
+      document.getElementById('summary-timestamp').textContent = data.nowStr;
 
       const formatLikertList = (items) => items.map(item => {
         const val = getRadioValue(item.id);
@@ -1141,35 +1181,31 @@
       }).join('');
 
       document.getElementById('summary-content').innerHTML = `
-        <!-- Attendee Info Summary -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
           <div>
             <div class="text-xs font-mono uppercase text-slate-400">Attendee</div>
-            <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(fullName)}</div>
+            <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(data.fullName)}</div>
           </div>
           <div>
             <div class="text-xs font-mono uppercase text-slate-400">Company / Org</div>
-            <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(company)}</div>
+            <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(data.company)}</div>
           </div>
           <div>
             <div class="text-xs font-mono uppercase text-slate-400">Role(s)</div>
-            <div class="font-semibold text-slate-700 mt-0.5">${selectedRoles.length ? escapeHtml(selectedRoles.join(', ')) : 'Not specified'}</div>
+            <div class="font-semibold text-slate-700 mt-0.5">${data.selectedRoles.length ? escapeHtml(data.selectedRoles.join(', ')) : 'Not specified'}</div>
           </div>
         </div>
 
-        <!-- Section 2 -->
         <div>
           <h3 class="text-xs font-mono uppercase tracking-wider text-tg-green font-bold mb-2">Section 2 · Overall Seminar &amp; Content</h3>
           <div class="bg-white rounded-xl border border-slate-200 px-4 py-1">${formatLikertList(SECTION_2_ITEMS)}</div>
         </div>
 
-        <!-- Section 3 -->
         <div>
           <h3 class="text-xs font-mono uppercase tracking-wider text-tg-green font-bold mb-2">Section 3 · Module-by-Module Relevance</h3>
           <div class="bg-white rounded-xl border border-slate-200 px-4 py-1">${formatModuleList()}</div>
         </div>
 
-        <!-- Section 4 & 5 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <h3 class="text-xs font-mono uppercase tracking-wider text-tg-green font-bold mb-2">Section 4 · Instructor &amp; Delivery</h3>
@@ -1181,63 +1217,31 @@
           </div>
         </div>
 
-        <!-- Section 6 -->
         <div class="space-y-4">
           <h3 class="text-xs font-mono uppercase tracking-wider text-tg-green font-bold">Section 6 · Open Feedback &amp; Future Topics</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="text-xs font-semibold text-slate-500 mb-1">Most Valuable Topic / Case Study</div>
-              <p class="text-slate-800 whitespace-pre-line">${escapeHtml(valuableTopic)}</p>
+              <p class="text-slate-800 whitespace-pre-line">${escapeHtml(data.valuableTopic)}</p>
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="text-xs font-semibold text-slate-500 mb-1">Suggestions for Improvement</div>
-              <p class="text-slate-800 whitespace-pre-line">${escapeHtml(improvements)}</p>
+              <p class="text-slate-800 whitespace-pre-line">${escapeHtml(data.improvements)}</p>
             </div>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div class="text-xs font-semibold text-slate-500 mb-1">Requested Future Session Topics</div>
-              <div class="text-slate-800 font-medium">${selectedTopics.length ? escapeHtml(selectedTopics.join(' • ')) : 'None selected'}</div>
+              <div class="text-slate-800 font-medium">${data.selectedTopics.length ? escapeHtml(data.selectedTopics.join(' • ')) : 'None selected'}</div>
             </div>
             <div class="shrink-0 sm:text-right">
               <div class="text-xs font-semibold text-slate-500 mb-1">Would Recommend?</div>
-              <span class="inline-block px-3 py-1 rounded-full bg-tg-green text-white text-xs font-bold">${escapeHtml(recommend)}</span>
+              <span class="inline-block px-3 py-1 rounded-full bg-tg-green text-white text-xs font-bold">${escapeHtml(data.recommend)}</span>
             </div>
           </div>
         </div>
       `;
 
-      // Prepare plain-text download version
-      latestPlainTextSummary = [
-        'TRANSGULF READYMIX CONCRETE CO. — SEMINAR EVALUATION SUMMARY',
-        'Seminar: Mastering Job-Site Concrete Practices: From Pre-Pour Preparation to Defect Repair',
-        'Hosts: Transgulf Readymix Concrete Co. | Training Partner: Grey Matters | Date: Saturday, December 5, 2026',
-        `Submitted: ${nowStr} | Average Score: ${avgScore} / 5.0`,
-        '--------------------------------------------------------------------------------',
-        `Attendee: ${fullName}`,
-        `Company: ${company}`,
-        `Role(s): ${selectedRoles.join(', ') || 'Not specified'}`,
-        '',
-        'SECTION 2: OVERALL SEMINAR & CONTENT EVALUATION',
-        ...SECTION_2_ITEMS.map(i => `- ${i.label}: ${getRadioValue(i.id) || 'N/A'}`),
-        '',
-        'SECTION 3: MODULE-BY-MODULE RELEVANCE',
-        ...SECTION_3_ITEMS.map(m => `- ${m.title}: ${getRadioValue(m.id) || 'N/A'}`),
-        '',
-        'SECTION 4: INSTRUCTOR & DELIVERY ASSESSMENT',
-        ...SECTION_4_ITEMS.map(i => `- ${i.label}: ${getRadioValue(i.id) || 'N/A'}`),
-        '',
-        'SECTION 5: ORGANIZATION, VENUE & LOGISTICS',
-        ...SECTION_5_ITEMS.map(i => `- ${i.label}: ${getRadioValue(i.id) || 'N/A'}`),
-        '',
-        'SECTION 6: OPEN FEEDBACK & FUTURE SEMINARS',
-        `1. Most valuable topic/case study: ${valuableTopic}`,
-        `2. Suggested improvements: ${improvements}`,
-        `3. Future topics requested: ${selectedTopics.join(', ') || 'None'}`,
-        `4. Would recommend to colleagues: ${recommend}`,
-      ].join('\n');
-
-      // Toggle views
       document.getElementById('form-container').classList.add('hidden');
       document.getElementById('summary-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1250,17 +1254,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Download .txt Summary
-    document.getElementById('download-txt-btn').addEventListener('click', () => {
-      const blob = new Blob([latestPlainTextSummary], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Transgulf_Seminar_Evaluation_Dec5_2026.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+    // Download PDF Button
+    document.getElementById('download-pdf-btn').addEventListener('click', () => {
+      if (latestPdfBlob) {
+        triggerPdfDownload(latestPdfBlob);
+      }
     });
 
     function escapeHtml(str) {
@@ -1272,7 +1270,6 @@
         .replace(/'/g, '&#039;');
     }
 
-    // Initial progress calculation
     updateProgress();
   </script>
 </body>
